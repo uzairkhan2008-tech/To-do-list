@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>To Do List</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="scrim" id="scrim"></div>
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">T</div>
+      <div>
+        <div class="brand-name">To do list</div>
+       
+      </div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Overview</div>
+      <button class="nav-item active" data-filter="all"><span class="nav-icon">🗒 All Tasks</span><span class="count" id="count-all">0</span></button>
+      <button class="nav-item" data-filter="today"><span class="nav-icon">📅 Due Today</span><span class="count" id="count-today">0</span></button>
+      <button class="nav-item" data-filter="high"><span class="nav-icon">⚡ High Priority</span><span class="count" id="count-high">0</span></button>
+      <button class="nav-item" data-filter="completed"><span class="nav-icon">✅ Completed</span><span class="count" id="count-completed">0</span></button>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Views</div>
+      <div class="view-toggle">
+        <button class="active" data-view="list">List View</button>
+        <button data-view="calendar">Calendar View</button>
+      </div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Categories</div>
+      <button class="cat-item active" data-cat="all"><span class="cat-left">All categories</span><span class="cat-count" id="cc-all">0</span></button>
+      <button class="cat-item" data-cat="Work"><span class="cat-left"><span class="cat-dot" style="background:#E8A23D"></span>💼 Work</span><span class="cat-count" id="cc-Work">0</span></button>
+      <button class="cat-item" data-cat="Personal"><span class="cat-left"><span class="cat-dot" style="background:#4FA89B"></span>🏠 Personal</span><span class="cat-count" id="cc-Personal">0</span></button>
+      <button class="cat-item" data-cat="Health"><span class="cat-left"><span class="cat-dot" style="background:#D9685E"></span>❤️ Health</span><span class="cat-count" id="cc-Health">0</span></button>
+      <button class="cat-item" data-cat="Learning"><span class="cat-left"><span class="cat-dot" style="background:#7C9EE8"></span>📚 Learning</span><span class="cat-count" id="cc-Learning">0</span></button>
+    </div>
+
+    <div class="streak-card">
+      <div class="streak-flame">🔥</div>
+      <div>
+        <div class="streak-num" id="streak-num">0</div>
+        <div class="streak-label">Day streak</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="topbar">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <button class="menu-btn" id="menuBtn">☰</button>
+        <div>
+          <div class="greeting" id="greeting">Good Evening <span class="wave">👋</span></div>
+          <div class="date-sub" id="dateSub"></div>
+        </div>
+      </div>
+      <button class="btn-primary" id="newTaskBtn">+ New Task</button>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card total"><div class="stat-label">Total Tasks</div><div class="stat-value" id="stat-total">0</div></div>
+      <div class="stat-card completed"><div class="stat-label">Completed</div><div class="stat-value" id="stat-completed">0</div></div>
+      <div class="stat-card pending"><div class="stat-label">Pending</div><div class="stat-value" id="stat-pending">0</div></div>
+      <div class="stat-card overdue"><div class="stat-label">Overdue</div><div class="stat-value" id="stat-overdue">0</div></div>
+    </div>
+
+    <div class="progress-row">
+      <div class="ring-wrap">
+        <svg width="64" height="64" viewBox="0 0 64 64">
+          <circle class="ring-bg" cx="32" cy="32" r="27" fill="none" stroke-width="6"/>
+          <circle class="ring-fg" id="ringFg" cx="32" cy="32" r="27" fill="none" stroke-width="6" stroke-dasharray="169.6" stroke-dashoffset="169.6"/>
+        </svg>
+        <div class="ring-text" id="ringText">0%</div>
+      </div>
+      <div class="progress-info">
+        <div class="pt">Today's Progress</div>
+        <div class="ps" id="progressSub">No tasks due today yet</div>
+      </div>
+    </div>
+
+    <div class="insight-strip">
+      <div class="insight-card"><div class="insight-emoji">🏆</div><div><div class="insight-title">Most productive day</div><div class="insight-value" id="bestDay">No data</div></div></div>
+      <div class="insight-card"><div class="insight-emoji">📉</div><div><div class="insight-title">Least productive day</div><div class="insight-value" id="worstDay">No data</div></div></div>
+    </div>
+
+    <!-- LIST VIEW -->
+    <div id="listView">
+      <div class="section-head">
+        <div class="section-title" id="listTitle">Tasks</div>
+        <select class="sort-select" id="sortSelect">
+          <option value="added">Sort by Date Added</option>
+          <option value="due">Sort by Due Date</option>
+          <option value="priority">Sort by Priority</option>
+        </select>
+      </div>
+      <div class="task-list" id="taskList"></div>
+    </div>
+
+    <!-- CALENDAR VIEW -->
+    <div id="calendarView" style="display:none;">
+      <div class="cal-wrap">
+        <div class="cal-head">
+          <div class="cal-month" id="calMonth"></div>
+          <div class="cal-nav">
+            <button id="calPrev">‹</button>
+            <button id="calToday">Today</button>
+            <button id="calNext">›</button>
+          </div>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ADD TASK MODAL -->
+<div class="modal-scrim" id="modalScrim">
+  <div class="modal">
+    <h3 id="modalTitle">Add Task</h3>
+    <div class="field">
+      <label for="taskTitleInput">Task title</label>
+      <input type="text" id="taskTitleInput" placeholder="e.g. Finish quarterly report">
+    </div>
+    <div class="field">
+      <label for="taskDueInput">Due date</label>
+      <input type="date" id="taskDueInput">
+    </div>
+    <div class="field">
+      <label>Category</label>
+      <div class="chip-row" id="catChips">
+        <button class="chip sel" data-cat="Work">💼 Work</button>
+        <button class="chip" data-cat="Personal">🏠 Personal</button>
+        <button class="chip" data-cat="Health">❤️ Health</button>
+        <button class="chip" data-cat="Learning">📚 Learning</button>
+      </div>
+    </div>
+    <div class="field">
+      <label>Priority</label>
+      <div class="chip-row" id="prioChips">
+        <button class="chip" data-prio="High">High</button>
+        <button class="chip sel" data-prio="Medium">Medium</button>
+        <button class="chip" data-prio="Low">Low</button>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-secondary" id="cancelBtn">Cancel</button>
+      <button class="btn-primary" id="saveBtn" style="justify-content:center;">Save Task</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
